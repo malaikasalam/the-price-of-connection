@@ -4,7 +4,7 @@ import * as THREE from "three"
 import { feature, mesh } from "topojson-client"
 import type { Topology, GeometryCollection } from "topojson-specification"
 import world from "world-atlas/countries-110m.json"
-import { EARTH_FILL, EARTH_LINES } from "@/lib/colors"
+import { EARTH_FILL, EARTH_LINES, PK } from "@/lib/colors"
 
 export const EARTH_R_KM = 6378.137
 
@@ -55,7 +55,7 @@ export function Earth({ highlightId }: { highlightId?: string }) {
       {highlight && (
         <lineSegments>
           <bufferGeometry><bufferAttribute attach="attributes-position" args={[highlight, 3]} /></bufferGeometry>
-          <lineBasicMaterial color="#f47230" linewidth={2} />
+          <lineBasicMaterial color={PK} linewidth={2} />
         </lineSegments>
       )}
     </group>

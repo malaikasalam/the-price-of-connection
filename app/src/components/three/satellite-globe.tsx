@@ -15,7 +15,7 @@ type Rec = { OBJECT_NAME: string; NORAD_CAT_ID: number; constellation: string; o
 type Sat = { s: SatRec; name: string; id: number; group: string; pk: boolean }
 const GROUPS = [
   { key: "Starlink", label: "Starlink", color: SERIES[0] },
-  { key: "OneWeb", label: "OneWeb", color: SERIES[1] },
+  { key: "OneWeb", label: "OneWeb", color: SERIES[4] },
   { key: "Other", label: "All other satellites", color: GRAY },
 ]
 const groupOf = (c: string) => (c === "Starlink" || c === "OneWeb" ? c : "Other")
@@ -112,7 +112,7 @@ export default function SatelliteGlobe() {
           </Canvas>)}
         <SceneTooltip tip={tip} />
       </div>
-      <p className="text-xs text-muted-foreground">Hover a dot to see the satellite. Drag to rotate, scroll to zoom out to GPS and GEO orbits. Pakistan is outlined in orange.</p>
+      <p className="text-xs text-muted-foreground">Hover a dot to see the satellite. Drag to rotate, scroll to zoom out to GPS and GEO orbits. Pakistan is outlined in purple.</p>
     </div>
   )
 }

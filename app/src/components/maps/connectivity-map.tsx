@@ -33,7 +33,9 @@ export default function ConnectivityMap({ countries }: { countries: Country[] })
     new GeoJsonLayer<{ name: string; iso3?: string }>({
       id: "countries", data: world as never, pickable: true, stroked: true, filled: true,
       getFillColor: (f: Feature<Geometry, { iso3?: string }>) => colorFor(byIso.get(f.properties.iso3 ?? "")?.internet_pct),
-      getLineColor: [255, 255, 255, 255], lineWidthMinPixels: 0.6,
+      // Pakistan keeps its story colour (purple outline) on the map too
+      getLineColor: (f: Feature<Geometry, { iso3?: string }>) => (f.properties.iso3 === "PAK" ? [106, 76, 226, 255] : [255, 255, 255, 255]),
+      getLineWidth: (f: Feature<Geometry, { iso3?: string }>) => (f.properties.iso3 === "PAK" ? 2.5 : 0.6), lineWidthUnits: "pixels",
       updateTriggers: { getFillColor: [byIso] },
     }),
     layersOn.includes("cables") && new PathLayer({ id: "cables", data: paths, getPath: (d: { path: number[][] }) => d.path as [number, number][],

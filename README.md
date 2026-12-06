@@ -31,5 +31,12 @@ orbital crowding and the atmospheric cost of re-entries.
 | `01_satcat_base_table.ipynb` | Malaika Noor | CelesTrak SATCAT (shared base table used by everyone) |
 | `02_connectivity.ipynb` | Hira Naseer | CelesTrak GP elements, World Bank internet users, TeleGeography cables |
 | `03_atmosphere_launches.ipynb` | Malaika Salam | SATCAT re-entries, Kaggle space missions, published research factors |
+| `04_story_layer.py` | Shared | Exports from 01 to 03: stock and flow, scenarios, fleet by launch year, income group test, landing groups |
+| `05_clustering_and_quality.py` | Shared | K-means with elbow and silhouette, PCA, Ward clustering of countries, outlier checks, Sankey flows, Pakistan's satellites |
 
-Run `01` first: `02` and `03` read `data/processed/satcat_clean.csv`.
+Run `01` first: `02` and `03` read `data/processed/satcat_clean.csv`. Then run `python notebooks/04_story_layer.py` and `python notebooks/05_clustering_and_quality.py` (needs numpy, scipy and scikit-learn). The data dictionary is `docs/data_dictionary.md` and the run log is `docs/story_layer_log.txt`.
+
+## Story structure
+
+Prologue (`/`) → Chapter 1 Connected (`/connected`) → Chapter 2 Crowded (`/crowded`) → Chapter 3 Atmosphere (`/atmosphere`) → Verdict (`/verdict`) → Methods (`/methods`).
+Each chapter opens with its question and short answer, every scene has an action title, a "How to read it" note (marks and channels) and a "So what" note, and each chapter ends with a takeaway and a bridge to the next. The order and bridge sentences live in `app/src/lib/story.ts`.

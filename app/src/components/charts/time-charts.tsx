@@ -1,6 +1,6 @@
 "use client"
 import { useState } from "react"
-import { Area, AreaChart, Bar, BarChart, Brush, CartesianGrid, ComposedChart, ErrorBar, Line, XAxis, YAxis } from "recharts"
+import { Area, AreaChart, Bar, BarChart, Brush, CartesianGrid, XAxis, YAxis } from "recharts"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { TYPE_COLOR, TYPE_ORDER, SERIES, GRAY } from "@/lib/colors"
@@ -74,34 +74,9 @@ export function ReentriesColumns({ data, from = 1990 }: { data: ByType[]; from?:
   )
 }
 
-type Al = { year: number; payload_reentries: number; al2o3_low_t: number; al2o3_mid_t: number; al2o3_high_t: number }
-/** Aluminium oxide estimate: mid line with low-high whiskers. */
-export function Al2o3Chart({ data }: { data: Al[] }) {
-  const d = data.map((r) => ({ ...r, err: [r.al2o3_mid_t - r.al2o3_low_t, r.al2o3_high_t - r.al2o3_mid_t] }))
-  const cfg = { al2o3_mid_t: { label: "Aluminium oxide (mid estimate)", color: SERIES[1] } } satisfies ChartConfig
-  return (
-    <ChartContainer config={cfg} className="aspect-auto h-80 w-full">
-      <ComposedChart data={d} margin={{ left: 4, right: 12, top: 8 }}>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="year" tickLine={false} axisLine={false} minTickGap={16} />
-        <YAxis tickLine={false} axisLine={false} width={44} unit=" t" />
-        <ChartTooltip content={<ChartTooltipContent hideIndicator formatter={(_, __, item) => {
-          const p = item.payload as Al
-          return <div className="grid gap-0.5"><span className="font-mono font-medium">{p.al2o3_mid_t.toFixed(1)} t (range {p.al2o3_low_t.toFixed(1)}–{p.al2o3_high_t.toFixed(1)} t)</span>
-            <span className="text-muted-foreground">{p.payload_reentries.toLocaleString()} payloads burned up</span></div>
-        }} labelFormatter={yearLabel} />} />
-        <Line dataKey="al2o3_mid_t" stroke={SERIES[1]} strokeWidth={2} dot={{ r: 3, fill: SERIES[1] }} activeDot={{ r: 5 }}>
-          <ErrorBar dataKey="err" width={4} stroke={GRAY} strokeWidth={1.5} direction="y" />
-        </Line>
-        <Brush dataKey="year" height={22} stroke="#257de0" fill="#ffffff" travellerWidth={8} startIndex={Math.max(0, d.length - 12)} />
-      </ComposedChart>
-    </ChartContainer>
-  )
-}
-
 type Hourly = { hour_pkt: string; overhead: number; Starlink: number; OneWeb: number; Other: number }
 export function OverheadArea({ data }: { data: Hourly[] }) {
-  const items = [{ key: "Starlink", label: "Starlink", color: SERIES[0] }, { key: "OneWeb", label: "OneWeb", color: SERIES[1] }, { key: "Other", label: "All other satellites", color: GRAY }]
+  const items = [{ key: "Starlink", label: "Starlink", color: SERIES[0] }, { key: "OneWeb", label: "OneWeb", color: SERIES[4] }, { key: "Other", label: "All other satellites", color: GRAY }]
   const [on, setOn] = useState(items.map((i) => i.key))
   const cfg = Object.fromEntries(items.map((i) => [i.key, { label: i.label, color: i.color }])) satisfies ChartConfig
   return (
@@ -126,7 +101,7 @@ type Outcome = { year: number; Success?: number; Failure?: number; "Partial Fail
 export function LaunchOutcomeColumns({ data }: { data: Outcome[] }) {
   const d = data.map((r) => ({ year: r.year, Success: r.Success ?? 0,
     Failure: (r.Failure ?? 0) + (r["Partial Failure"] ?? 0) + (r["Prelaunch Failure"] ?? 0) }))
-  const items = [{ key: "Success", label: "Success", color: SERIES[0] }, { key: "Failure", label: "Failure (any kind)", color: SERIES[1] }]
+  const items = [{ key: "Success", label: "Success", color: SERIES[0] }, { key: "Failure", label: "Failure (any kind)", color: SERIES[7] }]
   const [on, setOn] = useState(items.map((i) => i.key))
   const cfg = Object.fromEntries(items.map((i) => [i.key, { label: i.label, color: i.color }])) satisfies ChartConfig
   const shown = items.filter((i) => on.includes(i.key))
